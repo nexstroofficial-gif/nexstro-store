@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexstro — Official Download | Nexstro Studio</title>
+  <style>
+    :root {
+      --bg: #0f0f15;
+      --card: #1a1a24;
+      --border: #2a2a38;
+      --text: #f5f5f7;
+      --muted: #9e9eb0;
+      --accent: #ff5722;
+      --accent-hover: #ff7043;
+      --success: #00c853;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .badge {
+      font-size: 11px;
+      background: rgba(0, 200, 83, 0.14);
+      color: var(--success);
+      border: 1px solid rgba(0, 200, 83, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .app-header {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-top: 22px;
+    }
+
+    .app-icon {
+      width: 78px;
+      height: 78px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #ff5722, #7c4dff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 10px 24px rgba(255, 87, 34, 0.25);
+    }
+
+    .app-meta h1 {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .developer {
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 20px 0;
+      padding: 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .download-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 14px 20px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 14px;
+      transition: background 0.2s ease, transform 0.1s ease;
+    }
+
+    .download-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .download-btn:active {
+      transform: scale(0.98);
+    }
+
+    .share-btn {
+      margin-top: 10px;
+      width: 100%;
+      padding: 10px;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .section {
+      margin-top: 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .section h2 {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .section p, .section li {
+      font-size: 14px;
+      color: #d6d6e0;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .feature-list li::before {
+      content: "✓ ";
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .steps {
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin: 26px 0 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div class="brand">Nexstro Studio Store</div>
+      <div class="badge">Official APK</div>
+    </div>
+
+    <header class="app-header">
+      <div class="app-icon">N</div>
+      <div class="app-meta">
+        <h1 id="appName">Nexstro</h1>
+        <div class="developer" id="devName">Nexstro Studio</div>
+        <div class="sub">Video • Encrypted Chat • Mini Games</div>
+      </div>
+    </header>
+
+    <section class="stats">
+      <div>
+        <div class="stat-value" id="appVersion">v1.0.0</div>
+        <div class="stat-label">Version</div>
+      </div>
+      <div>
+        <div class="stat-value" id="appSize">~13 MB</div>
+        <div class="stat-label">Size</div>
+      </div>
+      <div>
+        <div class="stat-value" id="appAndroid">Android 7+</div>
+        <div class="stat-label">Required</div>
+      </div>
+    </section>
+
+    <a id="downloadBtn" class="download-btn" href="#" target="_blank" rel="noopener">
+      Download APK
+    </a>
+    <button id="shareBtn" class="share-btn" type="button">Share Store Link</button>
+
+    <section class="section">
+      <h2>About Nexstro</h2>
+      <p>
+        Nexstro brings fast video streaming, private 1-to-1 chat, creator studios, and built-in games together in one lightweight Android app.
+      </p>
+      <ul class="feature-list">
+        <li>Short & long-form video playback</li>
+        <li>Private 1-to-1 chat</li>
+        <li>Creator channels & Studio dashboard</li>
+        <li>Gaming Zone: Carrom, Tic Tac Toe & Spin Wheel</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>What's New (<span id="releaseDate">Jan 1, 2027</span>)</h2>
+      <p id="releaseNotes">Official v1.0.0 launch build from Nexstro Studio with performance upgrades and fresh UI.</p>
+    </section>
+
+    <section class="section">
+      <h2>How to Install</h2>
+      <ol class="steps">
+        <li>Tap <strong>Download APK</strong> and wait for it to finish.</li>
+        <li>Open the downloaded <code>.apk</code> file.</li>
+        <li>If prompted, enable <strong>Install unknown apps</strong> for your browser.</li>
+        <li>Tap <strong>Install</strong> and open Nexstro.</li>
+      </ol>
+    </section>
+
+    <footer>
+      © 2027 <span id="footerDev">Nexstro Studio</span>. All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    // শুধু এই CONFIG অংশে তোমার আসল তথ্য বসাও
+    const CONFIG = {
+      appName: "Nexstro",
+      developer: "Nexstro Studio",
+      version: "v1.0.0",
+      size: "~13 MB",
+      android: "Android 7+",
+      releaseDate: "Jan 1, 2027",
+      releaseNotes: "Official v1.0.0 launch build from Nexstro Studio with performance upgrades and fresh UI.",
+      apkUrl: "https://github.com/YOUR_USERNAME/nexstro-store/releases/download/v1.0.0/Nexstro.apk"
+    };
+
+    document.getElementById("appName").textContent = CONFIG.appName;
+    document.getElementById("devName").textContent = CONFIG.developer;
+    document.getElementById("footerDev").textContent = CONFIG.developer;
+    document.getElementById("appVersion").textContent = CONFIG.version;
+    document.getElementById("appSize").textContent = CONFIG.size;
+    document.getElementById("appAndroid").textContent = CONFIG.android;
+    document.getElementById("releaseDate").textContent = CONFIG.releaseDate;
+    document.getElementById("releaseNotes").textContent = CONFIG.releaseNotes;
+
+    const downloadBtn = document.getElementById("downloadBtn");
+    downloadBtn.href = CONFIG.apkUrl;
+    downloadBtn.textContent = `Download APK (${CONFIG.version})`;
+
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const shareData = {
+        title: `${CONFIG.appName} by ${CONFIG.developer}`,
+        text: `Download ${CONFIG.appName} (${CONFIG.version}) directly from the official Nexstro Studio Store.`,
+        url: window.location.href
+      };
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+        } catch (_) {}
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(window.location.href);
+        alert("Store link copied!");
+      }
+    });
+  </script>
+</body>
+</html>
