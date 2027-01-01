@@ -123,6 +123,35 @@
       margin-top: 2px;
     }
 
+    .ref-banner {
+      display: none;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      background: rgba(255, 87, 34, 0.14);
+      border: 1px solid rgba(255, 87, 34, 0.4);
+      border-radius: 12px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .ref-code {
+      color: #ffb74d;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+    }
+
+    .copy-ref-btn {
+      margin-left: 8px;
+      padding: 4px 10px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     .download-btn {
       display: flex;
       align-items: center;
@@ -226,7 +255,7 @@
         <div class="stat-label">Version</div>
       </div>
       <div>
-        <div class="stat-value" id="appSize">13.4 MB</div>
+        <div class="stat-value" id="appSize">14 MB</div>
         <div class="stat-label">Size</div>
       </div>
       <div>
@@ -234,6 +263,11 @@
         <div class="stat-label">Required</div>
       </div>
     </section>
+
+    <div id="refBanner" class="ref-banner">
+      Invited by a friend! Use code <span id="refCodeText" class="ref-code"></span> in the app to earn <strong>100 N Coins</strong>.
+      <button id="copyRefBtn" class="copy-ref-btn" type="button">Copy</button>
+    </div>
 
     <a id="downloadBtn" class="download-btn" href="https://github.com/nexstroofficial-gif/nexstro-store/releases/download/v1.0.0/app-release.apk" target="_blank" rel="noopener">
       Download APK (v1.0.0)
@@ -278,7 +312,7 @@
       appName: "Nexstro",
       developer: "Nexstro Studio",
       version: "v1.0.0",
-      size: "13.4 MB",
+      size: "14 MB",
       android: "Android 7+",
       releaseDate: "Jan 1, 2027",
       releaseNotes: "Official v1.0.0 launch build from Nexstro Studio with performance upgrades and fresh UI.",
@@ -297,6 +331,22 @@
     const downloadBtn = document.getElementById("downloadBtn");
     downloadBtn.href = CONFIG.apkUrl;
     downloadBtn.textContent = `Download APK (${CONFIG.version})`;
+
+    const params = new URLSearchParams(window.location.search);
+    const refCode = params.get("ref");
+    if (refCode) {
+      const cleanCode = refCode.trim().toUpperCase();
+      document.getElementById("refCodeText").textContent = cleanCode;
+      document.getElementById("refBanner").style.display = "block";
+      document.getElementById("copyRefBtn").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(cleanCode);
+          document.getElementById("copyRefBtn").textContent = "Copied!";
+        } catch (_) {
+          alert("Code: " + cleanCode);
+        }
+      });
+    }
 
     document.getElementById("shareBtn").addEventListener("click", async () => {
       const shareData = {
