@@ -131,10 +131,10 @@
 
     .stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
       margin: 20px 0;
-      padding: 12px;
+      padding: 12px 8px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -142,8 +142,12 @@
     }
 
     .stat-value {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
+    }
+
+    .stat-rating {
+      color: var(--gold);
     }
 
     .stat-label {
@@ -308,13 +312,9 @@
             </linearGradient>
           </defs>
           <rect width="100" height="100" fill="url(#heroBg)" />
-          <!-- Subtle upper glow arc -->
           <path d="M12 36 C28 12, 68 8, 90 28" fill="none" stroke="#f5c542" stroke-opacity="0.18" stroke-width="1.2" />
-          <!-- Curved orbital swoosh -->
           <path d="M4 62 C32 90, 74 82, 97 38 C75 72, 34 79, 4 62 Z" fill="url(#swooshGrad)" />
-          <!-- Golden Play Triangle -->
           <polygon points="37,22 37,65 73,43.5" fill="url(#playGrad)" />
-          <!-- Sparkle Star -->
           <path d="M78 65 L80 70.5 L85.5 72.5 L80 74.5 L78 80 L76 74.5 L70.5 72.5 L76 70.5 Z" fill="#fff7cc" />
           <circle cx="88" cy="58" r="1.4" fill="#fff3b0" opacity="0.8" />
         </svg>
@@ -327,6 +327,10 @@
     </header>
 
     <section class="stats">
+      <div>
+        <div class="stat-value stat-rating" id="appRating">—</div>
+        <div class="stat-label" id="reviewCount">0 Reviews</div>
+      </div>
       <div>
         <div class="stat-value" id="appVersion">v1.0.0</div>
         <div class="stat-label">Version</div>
@@ -409,7 +413,9 @@
       android: "Android 7+",
       releaseDate: "Jan 1, 2027",
       releaseNotes: "Official v1.0.0 launch build from Nexstro Studio with performance upgrades and fresh UI.",
-      apkUrl: "https://github.com/nexstroofficial-gif/nexstro-store/releases/download/v1.0.0/app-release.apk"
+      apkUrl: "https://github.com/nexstroofficial-gif/nexstro-store/releases/download/v1.0.0/app-release.apk",
+      // তোমার Firebase Console -> Project Settings থেকে Project ID এখানে বসাও
+      firebaseProjectId: "YOUR_FIREBASE_PROJECT_ID"
     };
 
     document.getElementById("appName").textContent = CONFIG.appName;
@@ -424,6 +430,26 @@
     const downloadBtn = document.getElementById("downloadBtn");
     downloadBtn.href = CONFIG.apkUrl;
     document.getElementById("downloadBtnText").textContent = `Download APK (${CONFIG.version})`;
+
+    async function loadLiveRatingCounter() {
+      const projectId = CONFIG.firebaseProjectId;
+      if (!projectId || projectId === "YOUR_FIREBASE_PROJECT_ID") return;
+      try {
+        const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/app_meta/ratings`;
+        const res = await fetch(url);
+        if (!res.ok) return;
+        const data = await res.json();
+        const fields = data.fields || {};
+        const total = Number(fields.totalReviews?.integerValue || 0);
+        const sum = Number(fields.sumRatings?.integerValue || 0);
+        if (total > 0) {
+          const avg = (sum / total).toFixed(1);
+          document.getElementById("appRating").textContent = `${avg} ★`;
+          document.getElementById("reviewCount").textContent = `${total} ${total === 1 ? "Review" : "Reviews"}`;
+        }
+      } catch (_) {}
+    }
+    loadLiveRatingCounter();
 
     function copyTextSilently(text) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
