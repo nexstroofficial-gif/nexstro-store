@@ -4,6 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nexstro — Official Download | Nexstro Studio</title>
+  <meta name="description" content="Download Nexstro Android app from the official Nexstro Studio Store. Watch videos, private 1-to-1 chat, creator studio, and mini games." />
+  <meta property="og:title" content="Nexstro — Official Download | Nexstro Studio" />
+  <meta property="og:description" content="Fast video streaming, private 1-to-1 chat, creator studios, and built-in games in one lightweight Android app." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0f0f15" />
+
+  <!-- Browser Tab Favicon (Nexstro Golden Play Logo) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='50%25' cy='45%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%23232018'/%3E%3Cstop offset='100%25' stop-color='%23050507'/%3E%3C/radialGradient%3E%3ClinearGradient id='gold' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23fff1a8'/%3E%3Cstop offset='50%25' stop-color='%23f5c542'/%3E%3Cstop offset='100%25' stop-color='%23b88414'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23bg)'/%3E%3Cpath d='M8 62 C34 86, 74 80, 94 42 C72 72, 34 78, 8 62 Z' fill='url(%23gold)'/%3E%3Cpolygon points='38,24 38,66 72,45' fill='url(%23gold)'/%3E%3Cpath d='M78 66 L80 71 L85 73 L80 75 L78 80 L76 75 L71 73 L76 71 Z' fill='%23fff4c2'/%3E%3C/svg%3E" />
+
   <style>
     :root {
       --bg: #0f0f15;
@@ -13,6 +22,7 @@
       --muted: #9e9eb0;
       --accent: #ff5722;
       --accent-hover: #ff7043;
+      --gold: #f5c542;
       --success: #00c853;
     }
 
@@ -20,7 +30,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
     body {
@@ -41,6 +51,21 @@
       justify-content: space-between;
       padding: 8px 0 18px;
       border-bottom: 1px solid var(--border);
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mini-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(245, 197, 66, 0.35);
+      overflow: hidden;
+      flex-shrink: 0;
     }
 
     .brand {
@@ -67,28 +92,32 @@
     }
 
     .app-icon {
-      width: 78px;
-      height: 78px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, #ff5722, #7c4dff);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 36px;
-      font-weight: 800;
-      color: #fff;
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      overflow: hidden;
       flex-shrink: 0;
-      box-shadow: 0 10px 24px rgba(255, 87, 34, 0.25);
+      border: 1.5px solid rgba(245, 197, 66, 0.35);
+      box-shadow: 0 10px 28px rgba(245, 197, 66, 0.18);
+      background: #07070a;
+    }
+
+    .app-icon svg,
+    .brand-mini-logo svg {
+      width: 100%;
+      height: 100%;
+      display: block;
     }
 
     .app-meta h1 {
-      font-size: 24px;
+      font-size: 25px;
       font-weight: 700;
       line-height: 1.2;
+      letter-spacing: 0.2px;
     }
 
     .developer {
-      color: var(--accent);
+      color: var(--gold);
       font-size: 14px;
       font-weight: 600;
       margin-top: 2px;
@@ -127,35 +156,23 @@
       display: none;
       margin-bottom: 14px;
       padding: 12px 14px;
-      background: rgba(255, 87, 34, 0.14);
-      border: 1px solid rgba(255, 87, 34, 0.4);
+      background: rgba(245, 197, 66, 0.12);
+      border: 1px solid rgba(245, 197, 66, 0.42);
       border-radius: 12px;
       text-align: center;
       font-size: 13px;
     }
 
-    .ref-code {
-      color: #ffb74d;
+    .ref-highlight {
+      color: var(--gold);
       font-weight: 700;
-      letter-spacing: 0.6px;
-    }
-
-    .copy-ref-btn {
-      margin-left: 8px;
-      padding: 4px 10px;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
     }
 
     .download-btn {
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
       width: 100%;
       padding: 14px 20px;
       background: var(--accent);
@@ -189,7 +206,7 @@
     }
 
     .section {
-      margin-top: 22px;
+      margin-top: 20px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -201,7 +218,8 @@
       margin-bottom: 10px;
     }
 
-    .section p, .section li {
+    .section p,
+    .section li {
       font-size: 14px;
       color: #d6d6e0;
     }
@@ -210,13 +228,20 @@
       list-style: none;
       display: grid;
       gap: 8px;
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
-    .feature-list li::before {
-      content: "✓ ";
-      color: var(--success);
-      font-weight: 700;
+    .feature-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .check-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      stroke: var(--success);
     }
 
     .steps {
@@ -236,12 +261,64 @@
 <body>
   <div class="container">
     <div class="top-bar">
-      <div class="brand">Nexstro Studio Store</div>
+      <div class="brand-wrap">
+        <div class="brand-mini-logo">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="miniBg" cx="50%" cy="42%" r="65%">
+                <stop offset="0%" stop-color="#2b2619" />
+                <stop offset="100%" stop-color="#050507" />
+              </radialGradient>
+              <linearGradient id="miniGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff4be" />
+                <stop offset="50%" stop-color="#f5c542" />
+                <stop offset="100%" stop-color="#b88414" />
+              </linearGradient>
+            </defs>
+            <rect width="100" height="100" fill="url(#miniBg)" />
+            <path d="M6 62 C34 88, 76 80, 96 38 C74 70, 34 78, 6 62 Z" fill="url(#miniGold)" />
+            <polygon points="37,22 37,65 73,43.5" fill="url(#miniGold)" />
+            <path d="M77 65 L79.2 70.8 L85 73 L79.2 75.2 L77 81 L74.8 75.2 L69 73 L74.8 70.8 Z" fill="#fff6cc" />
+          </svg>
+        </div>
+        <div class="brand">Nexstro Studio Store</div>
+      </div>
       <div class="badge">Official APK</div>
     </div>
 
     <header class="app-header">
-      <div class="app-icon">N</div>
+      <div class="app-icon">
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nexstro Logo">
+          <defs>
+            <radialGradient id="heroBg" cx="48%" cy="40%" r="65%">
+              <stop offset="0%" stop-color="#2f2919" />
+              <stop offset="55%" stop-color="#111014" />
+              <stop offset="100%" stop-color="#040406" />
+            </radialGradient>
+            <linearGradient id="playGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff7cc" />
+              <stop offset="48%" stop-color="#f5c542" />
+              <stop offset="100%" stop-color="#b07b0e" />
+            </linearGradient>
+            <linearGradient id="swooshGrad" x1="0%" y1="50%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#9e6d0d" stop-opacity="0.2" />
+              <stop offset="45%" stop-color="#f5c542" />
+              <stop offset="85%" stop-color="#fff6c7" />
+              <stop offset="100%" stop-color="#f5c542" stop-opacity="0.6" />
+            </linearGradient>
+          </defs>
+          <rect width="100" height="100" fill="url(#heroBg)" />
+          <!-- Subtle upper glow arc -->
+          <path d="M12 36 C28 12, 68 8, 90 28" fill="none" stroke="#f5c542" stroke-opacity="0.18" stroke-width="1.2" />
+          <!-- Curved orbital swoosh -->
+          <path d="M4 62 C32 90, 74 82, 97 38 C75 72, 34 79, 4 62 Z" fill="url(#swooshGrad)" />
+          <!-- Golden Play Triangle -->
+          <polygon points="37,22 37,65 73,43.5" fill="url(#playGrad)" />
+          <!-- Sparkle Star -->
+          <path d="M78 65 L80 70.5 L85.5 72.5 L80 74.5 L78 80 L76 74.5 L70.5 72.5 L76 70.5 Z" fill="#fff7cc" />
+          <circle cx="88" cy="58" r="1.4" fill="#fff3b0" opacity="0.8" />
+        </svg>
+      </div>
       <div class="app-meta">
         <h1 id="appName">Nexstro</h1>
         <div class="developer" id="devName">Nexstro Studio</div>
@@ -265,12 +342,16 @@
     </section>
 
     <div id="refBanner" class="ref-banner">
-      Invited by a friend! Use code <span id="refCodeText" class="ref-code"></span> in the app to earn <strong>100 N Coins</strong>.
-      <button id="copyRefBtn" class="copy-ref-btn" type="button">Copy</button>
+      Invite Reward Active! Download &amp; Login to get <span class="ref-highlight">200 N Coins</span> automatically (no code needed).
     </div>
 
-    <a id="downloadBtn" class="download-btn" href="https://github.com/nexstroofficial-gif/nexstro-store/releases/download/v1.0.0/app-release.apk" target="_blank" rel="noopener">
-      Download APK (v1.0.0)
+    <a id="downloadBtn" class="download-btn" href="https://github.com/nexstroofficial-gif/nexstro-store/releases/download/v1.0.0/app-release.apk">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <polyline points="7 10 12 15 17 10" />
+        <line x1="12" y1="15" x2="12" y2="3" />
+      </svg>
+      <span id="downloadBtnText">Download APK (v1.0.0)</span>
     </a>
     <button id="shareBtn" class="share-btn" type="button">Share Store Link</button>
 
@@ -280,10 +361,22 @@
         Nexstro brings fast video streaming, private 1-to-1 chat, creator studios, and built-in games together in one lightweight Android app.
       </p>
       <ul class="feature-list">
-        <li>Short & long-form video playback</li>
-        <li>Private 1-to-1 chat</li>
-        <li>Creator channels & Studio dashboard</li>
-        <li>Gaming Zone: Carrom, Tic Tac Toe & Spin Wheel</li>
+        <li>
+          <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Short &amp; long-form video playback</span>
+        </li>
+        <li>
+          <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Private 1-to-1 chat</span>
+        </li>
+        <li>
+          <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Creator channels &amp; Studio dashboard</span>
+        </li>
+        <li>
+          <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span>Gaming Zone: Carrom, Tic Tac Toe &amp; Spin Wheel</span>
+        </li>
       </ul>
     </section>
 
@@ -298,7 +391,7 @@
         <li>Tap <strong>Download APK</strong> and wait for it to finish.</li>
         <li>Open the downloaded <code>.apk</code> file.</li>
         <li>If prompted, enable <strong>Install unknown apps</strong> for your browser.</li>
-        <li>Tap <strong>Install</strong> and open Nexstro.</li>
+        <li>Tap <strong>Install</strong>, open Nexstro &amp; sign up to claim your bonus coins.</li>
       </ol>
     </section>
 
@@ -330,21 +423,38 @@
 
     const downloadBtn = document.getElementById("downloadBtn");
     downloadBtn.href = CONFIG.apkUrl;
-    downloadBtn.textContent = `Download APK (${CONFIG.version})`;
+    document.getElementById("downloadBtnText").textContent = `Download APK (${CONFIG.version})`;
+
+    function copyTextSilently(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta);
+    }
 
     const params = new URLSearchParams(window.location.search);
     const refCode = params.get("ref");
     if (refCode) {
-      const cleanCode = refCode.trim().toUpperCase();
-      document.getElementById("refCodeText").textContent = cleanCode;
+      const cleanRef = refCode.trim().toUpperCase();
       document.getElementById("refBanner").style.display = "block";
-      document.getElementById("copyRefBtn").addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(cleanCode);
-          document.getElementById("copyRefBtn").textContent = "Copied!";
-        } catch (_) {
-          alert("Code: " + cleanCode);
-        }
+      downloadBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        copyTextSilently("nexstro_ref:" + cleanRef);
+        setTimeout(() => {
+          window.location.href = CONFIG.apkUrl;
+        }, 120);
       });
     }
 
@@ -358,8 +468,8 @@
         try {
           await navigator.share(shareData);
         } catch (_) {}
-      } else if (navigator.clipboard) {
-        await navigator.clipboard.writeText(window.location.href);
+      } else {
+        copyTextSilently(window.location.href);
         alert("Store link copied!");
       }
     });
